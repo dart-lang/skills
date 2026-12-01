@@ -42,7 +42,7 @@ The `{@example}` directive parses an external file and resolves it into a fenced
 ```
 
 The `{@example <path>}` directive is a block-directive and should be on its own line. The `<path>` is a URI relative to the current file,
-it may use `../`, but may not reach outside the _package root_ (the folder containing `pubspec.yaml)`.
+it may use `../`, but may not reach outside the _package root_ (the folder containing `pubspec.yaml`).
 If the `<path>` starts with `/`, it is relative to _package root_, this is often the preferred manner to reference example files.
 
 > [!NOTE]
@@ -149,7 +149,7 @@ These are guidelines for where to place example code.
    * Cons: An example app might needs its own test suite (like `example/my_demo_app/test/`), which you might want to run in CI.
 
 `dart analyze` will run analysis on all files in a project, so (A), (B) and (C) all get static analysis errors and lints surfaced.
-This helps ensure that example code stays up-to-date as the package API changes. In many cases (A) is the simplest way to writes examples.
+This helps ensure that example code stays up-to-date as the package API changes. In many cases (A) is the simplest way to write examples.
 The biggest downside of doing (A) is that nothing tests the examples.
 
 Use your best judgement to decide where to put an example (A), (B) or (C).
