@@ -12,8 +12,8 @@ description: "Reference example code in documentation using the {@example} direc
 *   [4. Examples in markdown files](#4-examples-in-markdown-files)
 *   [5. Verification](#5-verification)
 
-When putting example code in documentation, prefer to write the examples as standalone `.dart` files and reference their contents with `{@example}` directive.
-This is better than inline example code, because standalone dart files are analyzed and linted by default. Ensuring example code is maintained.
+When putting example code in documentation, prefer to write the examples as standalone `.dart` files and reference their contents with the `{@example}` directive.
+This is better than inline example code, because standalone dart files are analyzed and linted, ensuring example code is maintained.
 
 ## 1. The `{@example}` Directive
 The `{@example}` directive parses an external file and resolves it into a fenced Markdown code block in the generated documentation.
@@ -111,7 +111,7 @@ await client.get(Uri.parse('https://example.com'));
 
 > [!NOTE]
 > `#hide`, `#region`, and `#endregion` markers are only processed (and removed) when referencing a specific region (e.g., `{@example file.dart#region_name}`).
-> If referencing an entire file (e.g., `{@example file.dart}`) these markers are ignored and the file is embedded as it appears (include any `// #hide` markers).
+> If referencing an entire file (e.g., `{@example file.dart}`) these markers are ignored and the file is embedded as it appears (including any `// #hide` markers).
 
 The `#region <region_name>`, `#endregion` and `#hide` markers are format-agnostic, and will be processed as text.
 Meaning they can appear in Dart, YAML, HTML comments (`<!-- #region -->`) or inside strings (granted using region markers in strings is discouraged).
@@ -131,7 +131,7 @@ These are guidelines for where to place example code.
     import 'package:http/http.dart';
 
     void  main() {
-      test('request example.com', async () {
+      test('request example.com', () async {
         final client = Client();
         // #region request_snippet
         await client.get(Uri.parse('https://example.com'));
@@ -146,7 +146,7 @@ These are guidelines for where to place example code.
  * (C) Dedicated example app in `example/`, like `example/my_demo_app/`:
    * Suitable when an example is a full app (like a flutter app) or needs dependencies the root package doesn't want.
    * Pros: Enables high fidelity examples, easy for users to run on their machine (or dartpad.dev).
-   * Cons: An example app might needs its own test suite (like `example/my_demo_app/test/`), which you might want to run in CI.
+   * Cons: An example app might need its own test suite (like `example/my_demo_app/test/`), which you might want to run in CI.
 
 `dart analyze` will run analysis on all files in a project, so (A), (B) and (C) all get static analysis errors and lints surfaced.
 This helps ensure that example code stays up-to-date as the package API changes. In many cases (A) is the simplest way to write examples.
@@ -158,7 +158,7 @@ so prefer using package root relative `/` paths in `{@example /...}` directives.
 
 ## 4. Examples in markdown files
 Similar to `{@example}` in documentation comments, you can use `package:snippets` to embed examples from external files in a markdown file.
-One simply writes a _fenced markdown code block_ with `@example <path>#region` in the _info-string_, as illustrated below:
+One simply writes a _fenced markdown code block_ with `@example <path>[#<region>]` in the _info-string_, as illustrated below:
 
 ~~~md
 ```dart @example example/example.dart#greeting
