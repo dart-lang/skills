@@ -1,6 +1,6 @@
 ---
 name: dart-use-doc-examples
-description: "Reference example code in documentation using the {@example} directive, with #region <name>, #endregion and #hide markers."
+description: "Reference example code in dartdoc documentation comments and markdown files using the {@example} directive, with #region <name>, #endregion and #hide markers."
 ---
 
 # Using Examples in Documentation
@@ -162,14 +162,14 @@ Similar to `{@example}` in documentation comments, you can use `package:snippets
 One simply writes a _fenced markdown code block_ with `@example <path>[#<region>]` in the _info-string_, as illustrated below:
 
 ~~~md
-```dart @example example/example.dart#greeting
+```dart @example /example/example.dart#greeting
 final message = 'Hello, world!';
 print(message);
 ```
 ~~~
 
 Then run `dart run snippets@ update` which will update the contents of the _fenced code block_ in the file on disk.
-(if doing this, consider using `dart run snippets@ validate` in CI).
+(if doing this, consider using `dart run snippets@ validate` in CI. Note `dart run snippets@` is a _global run_, so no dependency is needed).
 
 See also: https://pub.dev/packages/snippets
 
@@ -177,3 +177,4 @@ See also: https://pub.dev/packages/snippets
 After injecting examples:
 1.  Run `dart analyze` on the example files to ensure there are no analysis errors.
 2.  (Optional) Run `dart doc` to verify that dartdoc successfully parsed the directive without throwing a "Failed to read file" or "missing region" warning.
+3.  (If applicable) Run `dart run snippets@ validate` to verify that examples in markdown files are up-to-date.
