@@ -47,6 +47,7 @@ If the `<path>` starts with `/`, it is relative to _package root_, this is often
 
 > [!NOTE]
 > The `<path>` uses forward slashes as separators on all platforms and URI encoded characters like `%20` to encode space.
+> Absolute URIs (like `https://...`) are not supported.
 
 ## 2. Using Regions
 An example file often contains license headers, imports, setup, or `void main()` wrappers that you don't want in the documentation.
@@ -130,7 +131,7 @@ These are guidelines for where to place example code.
     import 'package:test/test.dart';
     import 'package:http/http.dart';
 
-    void  main() {
+    void main() {
       test('request example.com', () async {
         final client = Client();
         // #region request_snippet
