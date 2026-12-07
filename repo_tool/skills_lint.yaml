@@ -9,3 +9,6 @@ skills_lint:
         check-relative-paths:
           severity: error
           within-skill: true
+        skill-naming:
+          severity: error
+          prefix: dart
