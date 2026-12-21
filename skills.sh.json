@@ -39,6 +39,13 @@
         "dart-use-ffigen",
         "dart-setup-ffi-assets"
       ]
+    },
+    {
+      "title": "Migrations",
+      "description": "Guided migrations for Dart SDK versions and package workflows.",
+      "skills": [
+        "dart-migrate"
+      ]
     }
   ],
   "notGrouped": "bottom"
